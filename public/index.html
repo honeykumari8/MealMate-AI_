@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MealMate AI | Smart Food Discovery</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header>
+    <a class="brand" href="/">MealMate<span>AI</span></a>
+    <span>Your food, your way</span>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div>
+            <small>SMART FOOD DISCOVERY</small>
+            <h1>Find your next<br><em>favourite meal.</em></h1>
+            <p>Explore delicious dishes that match your budget and taste.</p>
+        </div>
+        <b class="mark">✦</b>
+    </section>
+
+    <section class="panel">
+        <small>PERSONALISE</small>
+        <h2>What are you craving?</h2>
+
+        <div class="filters">
+
+            <label>
+                Budget (₹)
+                <input
+                    id="budget"
+                    type="number"
+                    min="1"
+                    value="250"
+                >
+            </label>
+
+            <label>
+                Food Category
+                <select id="category">
+                    <option value="All">All Foods</option>
+                    <option value="Vegetarian">Vegetarian 🥗</option>
+                    <option value="Non-Veg">Non-Veg 🍗</option>
+                    <option value="Sweets">Sweets & Desserts 🍰</option>
+                    <option value="Cold Drinks">Cold Drinks 🥤</option>
+                    <option value="Snacks">Snacks 🍟</option>
+                    <option value="Fast Food">Fast Food 🍕</option>
+                </select>
+            </label>
+
+            <label>
+                <input type="checkbox" id="spicy">
+                Something spicy 🌶️
+            </label>
+
+            <button id="findBtn">Find dishes</button>
+
+        </div>
+    </section>
+
+    <section class="results">
+
+        <small>THE MENU</small>
+
+        <div class="title">
+            <h2>Recommended for you</h2>
+            <span id="count">Loading...</span>
+        </div>
+
+        <div id="cards" class="cards"></div>
+
+    </section>
+
+    <section class="panel note">
+        <h2>Discover your food favourites</h2>
+        <p>
+            Explore different food categories, discover dishes
+            within your budget and find meals according to your taste.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    MealMate AI · Smart Food Discovery
+</footer>
+
+<script src="/app.js"></script>
+
+</body>
+</html>

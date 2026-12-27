@@ -1,0 +1,6 @@
+const cards=document.querySelector("#cards"),count=document.querySelector("#count");
+const icons={Wraps:"🌯",Burgers:"🍔",Bowls:"🍚",Sides:"🍟"};
+function render(items){count.textContent=`${items.length} dishes`;cards.innerHTML=items.length?items.map(x=>`<article class="dish"><div class="icon">${icons[x.category]||"🍽️"}</div><span class="badge">${x.vegetarian?"VEGETARIAN":"NON-VEG"} · ${x.spicy?"SPICY":"MILD"}</span><h3>${x.name}</h3><p>${x.category}</p><div class="price">₹${x.price}</div></article>`).join(""):"<p>No matching dishes. Try a higher budget.</p>";}
+async function menu(){const r=await fetch("/api/menu");render(await r.json());}
+document.querySelector("#findBtn").addEventListener("click",async()=>{const r=await fetch("/api/recommend",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({budget:document.querySelector("#budget").value,vegetarianOnly:document.querySelector("#veg").checked,spicyOnly:document.querySelector("#spicy").checked})});render((await r.json()).recommendations);});
+menu().catch(()=>count.textContent="Menu unavailable");
